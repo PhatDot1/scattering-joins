@@ -4,6 +4,9 @@
 \usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
+\usepackage{accsupp}
+\let\plainne\ne
+\renewcommand{\ne}{\BeginAccSupp{method=hex,unicode,ActualText=2260}\plainne\EndAccSupp{}}
 \title{ML degrees of graphical scattering equations on joins}
 \author{Patrick S J Loughran}
 \date{18 December 2026}
@@ -47,14 +50,10 @@ The \emph{join} $A*B$ of graphs on disjoint vertex sets has all edges of $A$ and
 
 \textbf{Theorem 2.} \emph{Let $G=A*B$, where either (i) $A$ and $B$ both contain an edge, or (ii) $B$ has no edge and $A$ is connected with an edge. Then the map $M_{0,n}\to M_G$ extends to an isomorphism $C_G\cong M_G$. In particular $M_G$ is smooth, $G$ is topologically copious, and $(*)$ holds.}
 
-\textbf{Proposition 3.} \emph{Let $G=A*B$ be a join not covered by Theorem 2, up to exchanging $A$ and $B$. Then $G$ fails a hypothesis of [1, Conjecture 7.1]: either $M_G$ is singular, or $M_{0,n}\to M_G$ is not injective, or the scattering equations have no solution for generic kinematics, or $G$ has a vertex of degree at most two.}
+\textbf{Proposition 3.} \emph{Let $G=A*B$ be a join not covered by Theorem 2, up to exchanging $A$ and $B$. Then $G$ fails a hypothesis of [1, Conjecture 7.1]: either $M_G$ is singular, or $M_{0,n}\to M_G$ is not injective, or the scattering equations have no solution for generic kinematics, so that $\mu(G)=0$, or $G$ has a vertex of degree at most two.}
 
 Together these prove Conjecture 7.1 of [1] for all joins. For a graph with a universal vertex, $(*)$ is [1, Theorem 7.7]; such a graph is a join with $|B|=1$, and it falls under (ii) when the rest of the graph is connected.
 
-\vfill
-{\small\textbf{AI disclosure.} Under my direction, AI systems assisted with the arguments, developed the proofs, wrote the verification code and helped draft and check this note. I take responsibility for its contents.\par}
-
-\newpage
 \section*{2\quad Bipyramids}
 Let $G$ have apices $1,2$ and rim cycle $3,\ldots,n$ of length $m=n-2\ge4$. By [1, Proposition 8.5], $G$ is topologically copious. Fix $x_1=\infty$, $x_2=0$, $x_3=1$, and write $d_i=x_i-x_{i+1}$ for $i=3,\ldots,n$, with $x_{n+1}=x_3$, so that $\sum_i d_i=0$.
 
@@ -72,11 +71,13 @@ So $M_G$ is the closure of the set of points $(x,[d(x)])$, $x\in M_{0,n}$, in th
 
 \pf The map $x\mapsto d(x)$ is an affine isomorphism from $\C^{m-1}$ to $V$ taking $(1,\ldots,1)$ to the origin. The set $W=\{(x,[e]): d(x)\in\C e\}$ is the blow-up of $\C^{m-1}$ at that point. Its intersection $W^\circ$ with the product of the two tori is closed in that product, irreducible, and contains the image of $M_{0,n}$ as a non-empty open subset. Hence $W^\circ=M_G$. A point of $W^\circ$ with $x\ne(1,\ldots,1)$ has $[e]=[d(x)]$ and all $d_i(x)\ne0$; these form $U$. The points with $x=(1,\ldots,1)$ form $B$.\fin
 
-\textbf{Proof of Theorem 1.} Let $P(t)=(t-1)^m+(-1)^m(t-1)$ be the chromatic polynomial of the $m$-cycle. The set $U$ is the complement of a hyperplane arrangement in $\C^{m-1}$. Over $\F_q$ its points are the proper colourings of the cycle by the $q-1$ elements of $\F_q^*$ with $x_3=1$, so it has $P(q-1)/(q-1)$ points, and $\chi(U)$ is the value at $q=1$:
+\textbf{Proof of Theorem 1.} We use the following standard fact. Let $\mathcal A$ be an arrangement of hyperplanes in $\C^d$ defined over $\mathbb Z$, with characteristic polynomial $\chi_{\mathcal A}(t)$. For all large primes $p$ and all powers $q$ of $p$ the complement has $\chi_{\mathcal A}(q)$ points over $\F_q$ [6, Theorem 2.2], and the Euler characteristic of the complex complement is $\chi_{\mathcal A}(1)$, since its Poincar\'e polynomial is $(-t)^d\chi_{\mathcal A}(-1/t)$ [7, Chapter 5]. So the Euler characteristic is the value at $q=1$ of the polynomial counting points over $\F_q$.
+
+Let $P(t)=(t-1)^m+(-1)^m(t-1)$ be the chromatic polynomial of the $m$-cycle. The set $U$ is the complement of a hyperplane arrangement in $\C^{m-1}$. Over $\F_q$ its points are the proper colourings of the cycle by the $q-1$ elements of $\F_q^*$ with $x_3=1$, so it has $P(q-1)/(q-1)$ points, and $\chi(U)$ is the value at $q=1$:
 \[
  \chi(U)=P'(0)=(-1)^{m-1}(m-1).
 \]
-The set $B$ is the complement of $m$ hyperplanes in $\PP^{m-2}$. Over $\F_q$ it has $P(q)/\bigl(q(q-1)\bigr)$ points, since the vectors of $(\F_q^*)^m$ with sum zero number $P(q)/q$. Hence
+The set $B$ is the complement of $m$ hyperplanes in $\PP^{m-2}$, hence the complement of $m-1$ hyperplanes in the affine space $\PP^{m-2}\setminus\{e_3=0\}$. Over $\F_q$ it has $P(q)/\bigl(q(q-1)\bigr)$ points, since the vectors of $(\F_q^*)^m$ with sum zero number $P(q)/q$. Hence
 \[
  \chi(B)=P'(1)=(-1)^m .
 \]
@@ -130,7 +131,7 @@ For the bipyramid, with $B$ the two apices, the locus $s=0$ in $C_G$ is the set 
 
 \emph{$A$ has an edge and $c\ge2$ components, $k=1$.} The vertex $b$ is universal. With $x_b=\infty$ the generalized cross-ratios are ratios of differences $r_i-r_{i'}$ on edges of $A$, which are unchanged when one component of $A$ is translated. So $M_{0,n}\to M_G$ is not injective.
 
-\emph{$A$ has an edge and $c\ge2$ components, $k=2$.} Put the two vertices of $B$ at $\infty$ and $0$. Scaling the points of one component $D$ of $A$ by $\lambda$ adds $w\log\lambda$ to the potential, where $w$ is the sum of the weights of the edges inside $D$ and of the edges from $D$ to the vertex at $0$. A critical point requires $w=0$ for every component. Taking zero weights inside $A$ and opposite weights on two edges to $0$ from different components, balanced by the edges to $\infty$, shows that $w$ does not vanish identically on the kinematic space. So there is no critical point for generic kinematics.
+\emph{$A$ has an edge and $c\ge2$ components, $k=2$.} Put the two vertices of $B$ at $\infty$ and $0$. Scaling the points of one component $D$ of $A$ by $\lambda$ adds $w\log\lambda$ to the potential, where $w$ is the sum of the weights of the edges inside $D$ and of the edges from $D$ to the vertex at $0$. A critical point requires $w=0$ for every component. Taking zero weights inside $A$ and opposite weights on two edges to $0$ from different components, balanced by the edges to $\infty$, shows that $w$ does not vanish identically on the kinematic space. So there is no critical point for generic kinematics: $\mu(G)=0$, and $G$ is not copious, since copious graphs have positive ML degree [1, Section 3].
 
 \emph{$A$ has an edge and $c\ge2$ components, $k\ge3$.} Choose a root in each component, write $r_i=\delta_i+y_l$ for $i$ in the component $l$ with $\delta$ vanishing at the roots and $y_1=0$, and let $L$ be the $c\times(k-1)$ matrix with first row $s$ and rows $W_l=y_ls$ for $l\ge2$. The coordinates of $\Phi$ are the differences of $\delta$ on edges and $Z_{ij}=1-\delta_is_j-W_{lj}$, and $\delta$, $L$ are recovered from them by the formulas of Section 3 and $W_{lj}=T_{a_lj}$ at the roots $a_l$. So $M_G$ is the set of pairs $(\delta,L)$ with $L$ of rank at most one and all coordinates non-zero. It contains points with $L=0$, where it is singular because $c\ge2$ and $k-1\ge2$.\fin
 
@@ -143,8 +144,11 @@ The repository accompanying this note contains three exact computations.
 
 \emph{Published ML degrees.} The data of [1] list $\mu(G)$ for the copious graphs with at most $8$ vertices [2]: $2476$ graphs, of which $699$ are joins. Of these, $678$ satisfy (i) or (ii) of Theorem 2, and $140$ of them have no universal vertex. The right-hand side of $(*)$ equals the published $\mu(G)$ for all $678$. The other $21$ fall under Proposition 3. For four of them the right-hand side of $(*)$ differs from $\mu(G)$: $K_{3,4}$, $K_{3,5}$, $K_{4,4}$, and the join of three independent vertices with $K_3\sqcup2K_1$.
 
+{\textbf{AI disclosure.} Under my direction, AI systems assisted with the arguments, developed the proofs, wrote the verification code and helped draft and check this note. I take responsibility for its contents.\par}
+
 \section*{References}
 {\small
+\sloppy
 [1] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, arXiv:2511.07316v3.
 
 [2] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, auxiliary material, Zenodo, doi:10.5281/zenodo.17629175.
@@ -154,5 +158,9 @@ The repository accompanying this note contains three exact computations.
 [4] J.~Huh, \emph{The maximum likelihood degree of a very affine variety}, Compositio Math.\ 149 (2013) 1245--1266.
 
 [5] B.~Reinke, R.~Silversmith, \emph{Stable curves and chromatic polynomials}, arXiv:2411.17551.
+
+[6] C.~A.~Athanasiadis, \emph{Characteristic polynomials of subspace arrangements and finite fields}, Adv.\ Math.\ 122 (1996) 193--233.
+
+[7] P.~Orlik, H.~Terao, \emph{Arrangements of Hyperplanes}, Grundlehren der mathematischen Wissenschaften 300, Springer, 1992.
 \par}
 \end{document}
