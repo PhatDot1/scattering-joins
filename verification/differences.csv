@@ -1,0 +1,5 @@
+n,data_row,nonedges,complement_components,A,B,case,reported_mu,signed_sum,absolute_sum,pi_from_0,status,raw_difference
+7,32,12 13 14 23 24 34 56 57 67,"[[5, 6, 7], [1, 2, 3, 4]]","[5, 6, 7]","[1, 2, 3, 4]",singular bipartite,1,4,4,"[0, 0, 1, 10, 28, 26, 9, 1]",excluded,True
+8,172,12 13 14 15 23 24 25 34 35 45 67 68 78,"[[6, 7, 8], [1, 2, 3, 4, 5]]","[6, 7, 8]","[1, 2, 3, 4, 5]",singular bipartite,1,3,3,"[0, 0, 1, 18, 71, 100, 56, 13, 1]",excluded,True
+8,1431,12 13 23 24 28 34 38 56 57 67,"[[5, 6, 7], [1, 2, 3, 4, 8]]","[5, 6, 7]","[1, 2, 3, 4, 8]",singular cone,5,-7,7,"[0, 0, 0, 0, 9, 34, 31, 10, 1]",excluded,True
+8,2004,12 13 14 23 24 34 56 57 58 67 68 78,"[[1, 2, 3, 4], [5, 6, 7, 8]]","[1, 2, 3, 4]","[5, 6, 7, 8]",singular bipartite,10,-7,7,"[0, 0, 1, 14, 61, 86, 50, 12, 1]",excluded,True

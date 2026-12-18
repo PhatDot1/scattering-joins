@@ -1,0 +1,8 @@
+4 1 Counter({'universal': 1}) Counter({'match': 1})
+5 3 Counter({'universal': 3}) Counter({'match': 3})
+6 14 Counter({'universal': 10, 'connected base': 2, 'singular bipartite': 1, 'two internal edges': 1}) Counter({'match': 13, 'excluded': 1})
+7 75 Counter({'universal': 56, 'connected base': 10, 'two internal edges': 5, 'singular cone': 3, 'singular bipartite': 1}) Counter({'match': 71, 'excluded': 4})
+8 606 Counter({'universal': 468, 'connected base': 87, 'two internal edges': 35, 'singular cone': 14, 'singular bipartite': 2}) Counter({'match': 590, 'excluded': 16})
+joins 699
+excluded 21
+differences 4

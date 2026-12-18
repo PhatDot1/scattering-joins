@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "ML degrees of graphical scattering equations on joins"
+authors:
+  - family-names: Loughran
+    given-names: "Patrick S J"
+version: "0.1.0"
+date-released: "2026-12-18"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - scattering equations
+  - maximum likelihood degree
+  - very affine variety
+  - chromatic polynomial
+references:
+  - type: article
+    title: "Graphical scattering equations"
+    authors:
+      - family-names: Betti
+        given-names: Barbara
+      - family-names: Borovik
+        given-names: Viktoriia
+      - family-names: Finkel
+        given-names: Bella
+      - family-names: Sturmfels
+        given-names: Bernd
+      - family-names: Zacovic
+        given-names: Bailee
+    identifiers:
+      - type: other
+        value: "arXiv:2511.07316v3"
+    url: "https://arxiv.org/abs/2511.07316v3"

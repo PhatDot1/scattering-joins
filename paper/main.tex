@@ -1,0 +1,158 @@
+% Category: math.AG (secondary math.CO, hep-th)
+% Self-contained LaTeX source. References are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{ML degrees of graphical scattering equations on joins}
+\author{Patrick S J Loughran}
+\date{18 December 2026}
+\hypersetup{pdfauthor={Patrick S J Loughran},pdfsubject={Algebraic geometry and combinatorics},pdftitle={ML degrees of graphical scattering equations on joins}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\newcommand{\pf}{\textit{Proof.} }
+\newcommand{\fin}{\hfill$\square$\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small Graphical scattering equations on joins\hfill Patrick S J Loughran\quad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries ML degrees of graphical scattering equations\\on joins\par}
+\medskip
+{\large Patrick S J Loughran\par}
+{\small 18 December 2026\par}
+\end{center}
+
+{\small\textbf{Abstract.} Betti, Borovik, Finkel, Sturmfels and Zacovic study the scattering equations of a graph $G$ on $n$ vertices and the number $\mu(G)$ of their solutions for generic kinematics. We prove their conjecture that the bipyramid on $n$ vertices has $\mu=n-4$. We prove their conjectured formula for $\mu(G)$ for every join $G=A*B$ in which both factors have an edge, or one factor is independent and the other is connected with an edge, and we show that every other join fails a hypothesis of the conjecture. In these cases the very affine variety $M_G$ is the space of configurations of $n$ points on the projective line in which adjacent points are distinct.\par}
+
+\section*{1\quad Statement}
+The scattering equations of Cachazo, He and Yuan are the critical equations of the potential $\sum_{i<j}s_{ij}\log(x_i-x_j)$ on the moduli space $M_{0,n}$. In [1] the Mandelstam invariants $s_{ij}$ are restricted to the edges of a graph $G$ on $[n]$, subject to momentum conservation $\sum_j s_{ij}=0$ at every vertex, and $\mu(G)$ denotes the number of critical points in $M_{0,n}$ for generic such $s$. Integral solutions $u$ of the momentum conservation equations form the kinematic lattice; each gives a generalized cross-ratio $\prod_{ij\in G}(x_i-x_j)^{u_{ij}}$, and $M_G$ is the closure of the image of $M_{0,n}$ in the torus with these coordinates [1, Section 5]. The graph is \emph{topologically copious} if $M_{0,n}\to M_G$ is an embedding. We use the following result.
+
+\textbf{Theorem} [1, Theorem 5.3]. \emph{If $G$ is topologically copious and $M_G$ is smooth, then $\mu(G)=(-1)^{n-3}\chi(M_G)$.}
+
+Write $\pi_G(s)$ for the number of partitions of $[n]$ into $s$ independent sets of $G$, and $p_G(t)=\sum_s\pi_G(s)\,t(t-1)\cdots(t-s+1)$ for the chromatic polynomial. Conjecture 7.1 of [1] states that if $G$ is copious and topologically copious and $M_G$ is smooth, then
+\begin{equation}\tag{$*$}
+ \mu(G)=\Bigl|\sum_{s=3}^{n}(-1)^{s-3}(s-3)!\,\pi_G(s)\Bigr| .
+\end{equation}
+When $\pi_G(1)=\pi_G(2)=0$ the right-hand side is the absolute value of $p_G(t)/\bigl(t(t-1)(t-2)\bigr)$ at $t=2$. The bipyramid on $n$ vertices is the join of a cycle of length $n-2$ with two non-adjacent vertices. Conjecture 8.7 of [1] states that it has $\mu=n-4$; this is verified there for $6\le n\le15$.
+
+The \emph{join} $A*B$ of graphs on disjoint vertex sets has all edges of $A$ and $B$ and every edge between them. A graph is a join exactly when its complement is disconnected. Call a configuration of $n$ points on $\PP^1$ \emph{proper} for $G$ if $x_i\ne x_j$ for every edge $ij$, and let $C_G$ be the space of proper configurations modulo $\mathrm{PGL}_2$.
+
+\textbf{Theorem 1.} \emph{If $G$ is the bipyramid on $n\ge6$ vertices, then $\mu(G)=n-4$.}
+
+\textbf{Theorem 2.} \emph{Let $G=A*B$, where either (i) $A$ and $B$ both contain an edge, or (ii) $B$ has no edge and $A$ is connected with an edge. Then the map $M_{0,n}\to M_G$ extends to an isomorphism $C_G\cong M_G$. In particular $M_G$ is smooth, $G$ is topologically copious, and $(*)$ holds.}
+
+\textbf{Proposition 3.} \emph{Let $G=A*B$ be a join not covered by Theorem 2, up to exchanging $A$ and $B$. Then $G$ fails a hypothesis of [1, Conjecture 7.1]: either $M_G$ is singular, or $M_{0,n}\to M_G$ is not injective, or the scattering equations have no solution for generic kinematics, or $G$ has a vertex of degree at most two.}
+
+Together these prove Conjecture 7.1 of [1] for all joins. For a graph with a universal vertex, $(*)$ is [1, Theorem 7.7]; such a graph is a join with $|B|=1$, and it falls under (ii) when the rest of the graph is connected.
+
+\vfill
+{\small\textbf{AI disclosure.} Under my direction, AI systems assisted with the arguments, developed the proofs, wrote the verification code and helped draft and check this note. I take responsibility for its contents.\par}
+
+\newpage
+\section*{2\quad Bipyramids}
+Let $G$ have apices $1,2$ and rim cycle $3,\ldots,n$ of length $m=n-2\ge4$. By [1, Proposition 8.5], $G$ is topologically copious. Fix $x_1=\infty$, $x_2=0$, $x_3=1$, and write $d_i=x_i-x_{i+1}$ for $i=3,\ldots,n$, with $x_{n+1}=x_3$, so that $\sum_i d_i=0$.
+
+\textbf{Lemma 2.1.} \emph{The generalized cross-ratios of $G$ are the monomials $\prod_{i\ge4}x_i^{a_i}\prod_i d_i^{b_i}$ with $a_i,b_i\in\mathbb Z$ and $\sum_i b_i=0$.}
+
+\pf Let $c_i$, $a_i$ be the weights of the edges from the rim vertex $i$ to the apices $1$, $2$, and $b_i$ the weight of the rim edge $\{i,i+1\}$. Momentum conservation reads $a_i+c_i+b_{i-1}+b_i=0$ at the rim vertices and $\sum a_i=\sum c_i=0$ at the apices. Summing the rim equations gives $\sum b_i=0$. Conversely, integers $a_4,\ldots,a_n$ and $b_i$ with $\sum b_i=0$ determine $a_3$ and all $c_i$ uniquely. In the chosen gauge the factors $x_1-x_i$ cancel and $x_3=1$.\fin
+
+So $M_G$ is the closure of the set of points $(x,[d(x)])$, $x\in M_{0,n}$, in the product of the torus $(\C^*)^{m-1}$ with coordinates $x_4,\ldots,x_n$ and the torus of $\PP(V)$, where $V=\{d\in\C^m:\sum d_i=0\}$.
+
+\textbf{Lemma 2.2.} \emph{$M_G$ is the blow-up of $\C^{m-1}$ at the point $x=(1,\ldots,1)$, with the hyperplanes $x_i=0$ and the strict transforms of the hyperplanes $d_i=0$ removed. It is smooth, and $M_G=U\sqcup B$ with}
+\[
+ U=\{x\in(\C^*)^{m-1}: d_i(x)\ne0\text{ for all }i\},\qquad
+ B=\{[e]\in\PP(V): e_i\ne0\text{ for all }i\}.
+\]
+
+\pf The map $x\mapsto d(x)$ is an affine isomorphism from $\C^{m-1}$ to $V$ taking $(1,\ldots,1)$ to the origin. The set $W=\{(x,[e]): d(x)\in\C e\}$ is the blow-up of $\C^{m-1}$ at that point. Its intersection $W^\circ$ with the product of the two tori is closed in that product, irreducible, and contains the image of $M_{0,n}$ as a non-empty open subset. Hence $W^\circ=M_G$. A point of $W^\circ$ with $x\ne(1,\ldots,1)$ has $[e]=[d(x)]$ and all $d_i(x)\ne0$; these form $U$. The points with $x=(1,\ldots,1)$ form $B$.\fin
+
+\textbf{Proof of Theorem 1.} Let $P(t)=(t-1)^m+(-1)^m(t-1)$ be the chromatic polynomial of the $m$-cycle. The set $U$ is the complement of a hyperplane arrangement in $\C^{m-1}$. Over $\F_q$ its points are the proper colourings of the cycle by the $q-1$ elements of $\F_q^*$ with $x_3=1$, so it has $P(q-1)/(q-1)$ points, and $\chi(U)$ is the value at $q=1$:
+\[
+ \chi(U)=P'(0)=(-1)^{m-1}(m-1).
+\]
+The set $B$ is the complement of $m$ hyperplanes in $\PP^{m-2}$. Over $\F_q$ it has $P(q)/\bigl(q(q-1)\bigr)$ points, since the vectors of $(\F_q^*)^m$ with sum zero number $P(q)/q$. Hence
+\[
+ \chi(B)=P'(1)=(-1)^m .
+\]
+So $\chi(M_G)=(-1)^{m-1}(m-2)$, and [1, Theorem 5.3] gives $\mu(G)=m-2=n-4$.\fin
+
+The number of $\F_q$-points of $M_G$ is
+\[
+ \frac{(q-2)^m+(-1)^m(q-2)}{q-1}+\frac{(q-1)^{m-1}+(-1)^m}{q}.
+\]
+For $n=6$ this is $q^3-6q^2+14q-11$.
+
+\section*{3\quad Joins with an internal edge}
+Let $G=A*B$ and let $pq$ be an edge of $A$. Choose $b\in B$ and put $a=p$. In a proper configuration the points $a,q,b$ are pairwise distinct, so there is a unique representative with $x_b=\infty$, $x_a=0$, $x_q=1$. Write $r_i=x_i$ for $i\in A$ and $s_j=1/x_j$ for $j\in B$; these are finite because no point of $A$ equals $x_b$ and no point of $B$ equals $x_a$. Thus $C_G$ is the open subset of the affine space with coordinates $r_i$ ($i\in A\setminus\{a,q\}$) and $s_j$ ($j\in B\setminus\{b\}$) on which
+\[
+ r_i-r_{i'}\ne0\ (ii'\in A),\qquad s_j-s_{j'}\ne0\ (jj'\in B),\qquad 1-r_is_j\ne0\ (i\in A,\ j\in B).
+\]
+It is smooth and irreducible of dimension $n-3$ and contains $M_{0,n}$ as a dense open subset.
+
+\textbf{Lemma 3.1.} \emph{The functions $U_{ii'}=r_i-r_{i'}$, $V_{jj'}=s_j-s_{j'}$ and $Z_{ij}=1-r_is_j$ on edges are generalized cross-ratios, and every generalized cross-ratio is a Laurent monomial in them up to sign. Hence $M_G$ is the closure of the image of $M_{0,n}$ under $\Phi=(U,V,Z)$.}
+
+\pf With columns $(1,r_i)$ for $A$ and $(s_j,1)$ for $B$, the brackets of the edges are $r_{i'}-r_i$, $s_j-s_{j'}$ and $1-r_is_j$, and $[ab]=[aj]=[ib]=[pq]=1$. A balanced monomial in the brackets therefore restricts to a Laurent monomial in $U,V,Z$. Conversely
+\[
+ U_{ii'}=\frac{[ii'][pb][qb]}{[pq][ib][i'b]},\qquad
+ Z_{ij}=\frac{[ij][ab]}{[ib][aj]},\qquad
+ V_{jj'}=\frac{[jj'][pq][ab]^2}{[aj][aj'][pb][qb]}
+\]
+up to sign, and each right-hand side is balanced at every vertex. The two monomial maps between the torus of a lattice basis and the torus with coordinates $U,V,Z$ compose to the identity on the former, so the closures correspond.\fin
+
+\textbf{Proof of Theorem 2.} Put $T_{ij}=1-Z_{ij}=r_is_j$, with $T_{aj}=T_{ib}=0$. Let $Y$ be the closure of $\Phi(M_{0,n})$. Since $r_q-r_p=1$, for every $l\in B$
+\[
+ s_l=T_{ql}-T_{pl}.
+\]
+In case (i) let $jh$ be an edge of $B$. Then for every $i\in A$
+\[
+ r_i=\frac{T_{ij}-T_{ih}}{V_{jh}} ,
+\]
+and $V_{jh}$ is invertible on the torus. In case (ii) $r_i$ is the sum of the $U_e$ along a path in $A$ from $a$ to $i$. In both cases these formulas define a regular map $\rho$ from the torus to the affine space of the coordinates $(r,s)$, with $\rho\circ\Phi=\mathrm{id}$ on $M_{0,n}$. The identities expressing each $U$, $V$, $Z$ through $\rho$ hold on $\Phi(M_{0,n})$, hence on $Y$. The normalizations $r_a=0$, $r_q=1$, $s_b=0$ of $\rho(y)$ hold on $Y$ for the same reason. So every $y\in Y$ equals $\Phi(\rho(y))$, and since the coordinates of $y$ are non-zero, $\rho(y)$ lies in $C_G$. As $M_{0,n}$ is dense in $C_G$, also $\Phi(C_G)\subseteq Y$. Therefore $\Phi:C_G\to Y=M_G$ is an isomorphism with inverse $\rho$.
+
+The graph contains the triangle $p,q,b$, so a proper configuration has at least three distinct points. Stratify $C_G$ by the partition of $[n]$ into classes of coinciding points. The classes are independent sets, every partition into $s\ge3$ independent sets occurs, and its stratum is $M_{0,s}$, with $\chi(M_{0,s})=(-1)^{s-3}(s-3)!$. By additivity
+\[
+ \chi(M_G)=\sum_{s=3}^{n}(-1)^{s-3}(s-3)!\,\pi_G(s),
+\]
+and $(*)$ follows from [1, Theorem 5.3].\fin
+
+For the bipyramid, with $B$ the two apices, the locus $s=0$ in $C_G$ is the set of configurations in which the apices coincide. It is the set $B$ of Lemma 2.2, and its complement is $U$. The two terms of $\chi(M_G)$ in Section 2 are the contributions of the partitions in which the apices are together and apart.
+
+\section*{4\quad The remaining joins}
+\textbf{Proof of Proposition 3.} Up to exchanging the factors, $B$ is independent with $k$ vertices and $A$ is either independent with $h$ vertices or has an edge and $c\ge2$ connected components.
+
+\emph{Both factors independent.} If $\min(h,k)\le2$, a vertex of the larger factor has degree at most two. Let $h,k\ge3$ and fix $a\in A$, $b\in B$ with $x_b=\infty$, $x_a=0$. As in Lemma 3.1 the generalized cross-ratios are the monomials in $Z_{ij}=1-r_is_j$, and the matrix $T=(r_is_j)$ of size $(h-1)\times(k-1)$ has rank at most one. Every matrix of rank at most one is such a product, so $M_G$ is the variety of matrices $T$ of rank at most one with all $T_{ij}\ne1$. It contains $T=0$, where a determinantal variety with both dimensions at least two is singular.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k=1$.} The vertex $b$ is universal. With $x_b=\infty$ the generalized cross-ratios are ratios of differences $r_i-r_{i'}$ on edges of $A$, which are unchanged when one component of $A$ is translated. So $M_{0,n}\to M_G$ is not injective.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k=2$.} Put the two vertices of $B$ at $\infty$ and $0$. Scaling the points of one component $D$ of $A$ by $\lambda$ adds $w\log\lambda$ to the potential, where $w$ is the sum of the weights of the edges inside $D$ and of the edges from $D$ to the vertex at $0$. A critical point requires $w=0$ for every component. Taking zero weights inside $A$ and opposite weights on two edges to $0$ from different components, balanced by the edges to $\infty$, shows that $w$ does not vanish identically on the kinematic space. So there is no critical point for generic kinematics.
+
+\emph{$A$ has an edge and $c\ge2$ components, $k\ge3$.} Choose a root in each component, write $r_i=\delta_i+y_l$ for $i$ in the component $l$ with $\delta$ vanishing at the roots and $y_1=0$, and let $L$ be the $c\times(k-1)$ matrix with first row $s$ and rows $W_l=y_ls$ for $l\ge2$. The coordinates of $\Phi$ are the differences of $\delta$ on edges and $Z_{ij}=1-\delta_is_j-W_{lj}$, and $\delta$, $L$ are recovered from them by the formulas of Section 3 and $W_{lj}=T_{a_lj}$ at the roots $a_l$. So $M_G$ is the set of pairs $(\delta,L)$ with $L$ of rank at most one and all coordinates non-zero. It contains points with $L=0$, where it is singular because $c\ge2$ and $k-1\ge2$.\fin
+
+\section*{5\quad Checks}
+The repository accompanying this note contains three exact computations.
+
+\emph{Octahedron.} The ideal of $M_G$ given in [1, Example 5.1] has $34$, $136$, $748$ and $1354$ points over $\F_q$ for $q=5,7,11,13$, equal to $q^3-6q^2+14q-11$.
+
+\emph{Bipyramids on $6$, $7$ and $8$ vertices.} A Gr\"obner basis of the ideal of $M_G$ in the coordinates $z_i=x_{i+1}/x_i$ and $(1-z_i)/(1-z_3)$, computed over $\Q$, has the number of $\F_q$-points given at the end of Section 2 for $q=5,7,11,13$.
+
+\emph{Published ML degrees.} The data of [1] list $\mu(G)$ for the copious graphs with at most $8$ vertices [2]: $2476$ graphs, of which $699$ are joins. Of these, $678$ satisfy (i) or (ii) of Theorem 2, and $140$ of them have no universal vertex. The right-hand side of $(*)$ equals the published $\mu(G)$ for all $678$. The other $21$ fall under Proposition 3. For four of them the right-hand side of $(*)$ differs from $\mu(G)$: $K_{3,4}$, $K_{3,5}$, $K_{4,4}$, and the join of three independent vertices with $K_3\sqcup2K_1$.
+
+\section*{References}
+{\small
+[1] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, arXiv:2511.07316v3.
+
+[2] B.~Betti, V.~Borovik, B.~Finkel, B.~Sturmfels, B.~Zacovic, \emph{Graphical scattering equations}, auxiliary material, Zenodo, doi:10.5281/zenodo.17629175.
+
+[3] F.~Cachazo, S.~He, E.~Y.~Yuan, \emph{Scattering of massless particles in arbitrary dimensions}, Phys.\ Rev.\ Lett.\ 113 (2014) 171601.
+
+[4] J.~Huh, \emph{The maximum likelihood degree of a very affine variety}, Compositio Math.\ 149 (2013) 1245--1266.
+
+[5] B.~Reinke, R.~Silversmith, \emph{Stable curves and chromatic polynomials}, arXiv:2411.17551.
+\par}
+\end{document}
