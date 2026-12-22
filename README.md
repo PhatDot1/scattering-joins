@@ -52,6 +52,18 @@ Expected output is in `verification/octahedron.log`,
   no independent human review.
 - Priority is provisional as of 18 December 2026.
 
+## Related work
+
+The space of configurations of n points on the projective line in which
+adjacent points are distinct is the space M_{0,G} of Fry and Yang. The formula
+for its Euler characteristic in terms of partitions into independent sets, and
+the programme of comparing M_{0,G} with the very affine variety M_G, are due to
+Yang ([arXiv:2608.11487](https://arxiv.org/abs/2608.11487), Theorem E and
+Corollary F). What this note adds is the identification of M_G with M_{0,G} for
+the joins listed under Scope, and the proof of Conjecture 8.7. The manuscript in
+`paper/`, dated 18 December 2026, does not cite that paper; this section records
+the credit.
+
 ## AI provenance
 
 Under my direction, AI systems assisted with the arguments, developed the
